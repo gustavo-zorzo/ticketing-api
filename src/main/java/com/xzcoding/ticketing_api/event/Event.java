@@ -8,12 +8,17 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
+@Table(name = "events")
 @Getter
 @Setter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Event {
 
     @Id
@@ -35,11 +40,7 @@ public class Event {
     @Column(nullable = false)
     private Instant startsAt;
 
-    protected Event() {
-    }
-
     public Event(String name, String description, String venue, String city, Instant startsAt) {
-        this.id = UUID.randomUUID();
         this.name = name;
         this.description = description;
         this.venue = venue;
@@ -48,7 +49,6 @@ public class Event {
     }
 
     public Event(String name, String venue, String city, Instant startsAt) {
-        this.id = UUID.randomUUID();
         this.name = name;
         this.description = null;
         this.venue = venue;
