@@ -1,0 +1,11 @@
+spring:
+  config:
+    import: "optional:file:.env[.properties]"
+  application:
+    name: ticketing-api,
+
+server:
+    port: ${PORT:8080}
+app:
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:4200}
