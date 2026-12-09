@@ -16,3 +16,11 @@ server:
 app:
   cors:
     allowed-origins: ${CORS_ORIGINS:http://localhost:4200}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,flyway
+  endpoint:
+    health:
+      show-details: always

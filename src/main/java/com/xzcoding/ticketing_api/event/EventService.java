@@ -35,7 +35,7 @@ public class EventService {
 
     public List<EventResponse> findAll() {
         List<Event> events = eventRepository.findAll();
-        return events.stream().map(event -> new EventResponse(event.getId(), event.getName(), event.getDescription(), event.getVenue(), event.getCity(), event.getStartsAt(), event.getStatus(), event.getCreatedAt())).toList();
+        return events.stream().map(event -> EventResponse.from(event)).toList();
     }
 
     private static String blankToNull(String value) {

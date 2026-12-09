@@ -10,7 +10,7 @@ http:
     type: json
     data: |-
       {
-        "name": "Show da Banda Aurora",
+        "name": "Show",
         "description": "Turnê de 10 anos",
         "venue": "Teatro Municipal",
         "city": "Curitiba",
