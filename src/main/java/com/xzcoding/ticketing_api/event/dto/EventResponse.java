@@ -1,9 +1,10 @@
 package com.xzcoding.ticketing_api.event.dto;
 
+import com.xzcoding.ticketing_api.event.Event;
+import com.xzcoding.ticketing_api.event.EventStatusEnum;
+
 import java.time.Instant;
 import java.util.UUID;
-
-import com.xzcoding.ticketing_api.event.Event;
 
 public record EventResponse(
         UUID id,
@@ -11,10 +12,12 @@ public record EventResponse(
         String description,
         String venue,
         String city,
-        Instant startsAt) {
+        Instant startsAt,
+        EventStatusEnum status,
+        Instant createdAt) {
 
     public static EventResponse from(Event event) {
         return new EventResponse(event.getId(), event.getName(), event.getDescription(), event.getVenue(),
-                event.getCity(), event.getStartsAt());
+                event.getCity(), event.getStartsAt(), event.getStatus(), event.getCreatedAt());
     }
 }

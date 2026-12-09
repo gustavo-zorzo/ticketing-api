@@ -1,0 +1,11 @@
+ALTER TABLE events
+    ADD created_at TIMESTAMP(6) WITH TIME ZONE;
+
+ALTER TABLE events
+    ADD status VARCHAR(255);
+
+ALTER TABLE events
+    ALTER COLUMN created_at SET NOT NULL;
+
+ALTER TABLE events
+    ALTER COLUMN status SET NOT NULL;

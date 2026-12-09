@@ -2,6 +2,7 @@ package com.xzcoding.ticketing_api.event;
 
 import com.xzcoding.ticketing_api.event.dto.EventRequest;
 import com.xzcoding.ticketing_api.event.dto.EventResponse;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -18,7 +19,7 @@ public class EventController {
     private final EventService eventService;
 
     @PostMapping("/events")
-    public ResponseEntity<EventResponse> createEvent(@RequestBody EventRequest request) {
+    public ResponseEntity<EventResponse> createEvent(@Valid @RequestBody EventRequest request) {
         EventResponse response = eventService.create(request);
         var location = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}").buildAndExpand(response.id())
                 .toUri();
