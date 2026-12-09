@@ -1,16 +1,15 @@
 package com.xzcoding.ticketing_api.event;
 
-import java.util.UUID;
-
+import com.xzcoding.ticketing_api.event.dto.EventRequest;
+import com.xzcoding.ticketing_api.event.dto.EventResponse;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
-import com.xzcoding.ticketing_api.event.dto.EventRequest;
-import com.xzcoding.ticketing_api.event.dto.EventResponse;
-
-import lombok.RequiredArgsConstructor;
+import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api")
@@ -29,6 +28,12 @@ public class EventController {
     @GetMapping("/events/{id}")
     public ResponseEntity<EventResponse> findEventById(@PathVariable UUID id) {
         EventResponse response = eventService.findById(id);
+        return ResponseEntity.status(HttpStatus.OK).body(response);
+    }
+
+    @GetMapping("/events")
+    public ResponseEntity<List<EventResponse>> findAllEvents() {
+        List<EventResponse> response = eventService.findAll();
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 }
