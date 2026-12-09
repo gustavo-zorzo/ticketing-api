@@ -1,0 +1,26 @@
+info:
+  name: Post EVENT
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: http://localhost:8080/api/events
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Show da Banda Aurora",
+        "description": "Turnê de 10 anos",
+        "venue": "Teatro Municipal",
+        "city": "Curitiba",
+        "startsAt": "2027-03-20T21:00:00Z"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
