@@ -10,11 +10,11 @@ http:
     type: json
     data: |-
       {
-        "name": "Show",
-        "description": "Turnê de 10 anos",
+        "name": "",
+        "description": "Evento de teste",
         "venue": "Teatro Municipal",
-        "city": "Curitiba",
-        "startsAt": "2027-03-20T21:00:00Z"
+        "city": "Cidade <id da rodada>",
+        "startsAt": "2026-12-11T15:00:00Z"
       }
   auth: inherit
 
