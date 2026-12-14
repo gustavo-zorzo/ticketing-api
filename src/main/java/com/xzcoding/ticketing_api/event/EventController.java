@@ -1,7 +1,8 @@
 package com.xzcoding.ticketing_api.event;
 
-import com.xzcoding.ticketing_api.event.dto.EventRequest;
+import com.xzcoding.ticketing_api.event.dto.CreateEventRequest;
 import com.xzcoding.ticketing_api.event.dto.EventResponse;
+import com.xzcoding.ticketing_api.event.dto.UpdateEventRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -19,11 +20,17 @@ public class EventController {
     private final EventService eventService;
 
     @PostMapping("/events")
-    public ResponseEntity<EventResponse> createEvent(@Valid @RequestBody EventRequest request) {
+    public ResponseEntity<EventResponse> createEvent(@Valid @RequestBody CreateEventRequest request) {
         EventResponse response = eventService.create(request);
         var location = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}").buildAndExpand(response.id())
                 .toUri();
         return ResponseEntity.created(location).body(response);
+    }
+
+    @PutMapping("/events/{id}")
+    public ResponseEntity<EventResponse> updateEvent(@PathVariable UUID id, @Valid @RequestBody UpdateEventRequest request) {
+        EventResponse response = eventService.update(request, id);
+        return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 
     @GetMapping("/events/{id}")

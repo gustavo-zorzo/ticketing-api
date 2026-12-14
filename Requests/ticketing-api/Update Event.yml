@@ -1,0 +1,26 @@
+info:
+  name: Update Event
+  type: http
+  seq: 6
+
+http:
+  method: PUT
+  url: http://localhost:8080/api/events/:id
+  params:
+    - name: id
+      value: 984a0846-a24f-4150-81ff-7e07d3cf6af1
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Teste Update"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

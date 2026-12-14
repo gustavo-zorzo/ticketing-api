@@ -7,7 +7,7 @@ import jakarta.validation.constraints.Size;
 
 import java.time.Instant;
 
-public record EventRequest(
+public record CreateEventRequest(
         @NotBlank @Size(max = 120) String name,
         @Size(max = 2000) String description,
         @NotBlank @Size(max = 120) String venue,
